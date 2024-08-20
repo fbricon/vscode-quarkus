@@ -30,6 +30,7 @@ import { initTelemetryService } from './utils/telemetryUtils';
 import { getFilePathsFromWorkspace } from './utils/workspaceUtils';
 import { WelcomeWebview } from './webviews/WelcomeWebview';
 import { createTerminateDebugListener } from './wizards/debugging/terminateProcess';
+import AiModelsCompletionProvider from './extras/aiModelsCompletionProvider';
 
 // alias for vscode-java's ExtensionAPI
 export type JavaExtensionAPI = any;
@@ -62,7 +63,7 @@ export async function activate(context: ExtensionContext) {
 async function doActivate(context: ExtensionContext): Promise<void> {
   displayWelcomePageIfNeeded(context);
   commands.executeCommand('setContext', 'quarkusProjectExistsOrLightWeight', true);
-
+  AiModelsCompletionProvider.initialize(context);
   context.subscriptions.push(createTerminateDebugListener());
   quarkusProjectListener.getQuarkusProjectListener().then((disposableListener: Disposable) => {
     context.subscriptions.push(disposableListener);
